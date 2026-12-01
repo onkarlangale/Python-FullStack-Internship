@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration &amp; Academic Directory</title>
+    <style>
+        :root {
+            --bg-page: #f1f5f9;
+            --surface: #ffffff;
+            --primary: #0f172a;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --border: #cbd5e1;
+            --row-alt: #f8fafc;
+            --success-bg: #dcfce7;
+            --success-text: #166534;
+            --warn-bg: #fef9c3;
+            --warn-text: #854d0e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            line-height: 1.55;
+        }
+
+        header {
+            background: linear-gradient(120deg, var(--primary), #1e3a8a);
+            color: #ffffff;
+            padding: 28px 24px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.15);
+        }
+
+        .header-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .header-inner h1 {
+            font-size: 1.75rem;
+            margin-bottom: 4px;
+        }
+
+        .header-inner p {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+
+        main {
+            max-width: 1120px;
+            margin: 28px auto;
+            padding: 0 24px;
+            display: grid;
+            gap: 28px;
+        }
+
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 26px;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+        }
+
+        .panel-header {
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .panel-header h2 {
+            font-size: 1.25rem;
+            color: var(--primary);
+        }
+
+        .panel-header p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .toolbar-right {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-box, .filter-select {
+            padding: 8px 12px;
+            font-size: 0.9rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #ffffff;
+            color: var(--text-dark);
+        }
+
+        .search-box {
+            min-width: 220px;
+        }
+
+        .stats-bar {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .stats-pill {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+
+        .stats-pill strong {
+            color: var(--primary);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px 22px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .field-full {
+            grid-column: 1 / -1;
+        }
+
+        label.field-title,
+        span.field-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="email"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .option-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding-top: 4px;
+        }
+
+        .option-group label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.92rem;
+            cursor: pointer;
+        }
+
+        .form-actions {
+            margin-top: 22px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 0.94rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+
+        button:active {
+            transform: scale(0.99);
+        }
+
+        .btn-submit {
+            background-color: var(--accent);
+            color: #ffffff;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-reset {
+            background-color: #e2e8f0;
+            color: var(--primary);
+        }
+
+        .btn-reset:hover {
+            background-color: #cbd5e1;
+        }
+
+        .btn-export {
+            padding: 8px 14px;
+            font-size: 0.86rem;
+            background-color: #0f172a;
+            color: #ffffff;
+        }
+
+        .btn-export:hover {
+            background-color: #1e293b;
+        }
+
+        .btn-delete {
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            background-color: #fee2e2;
+            color: #991b1b;
+            border-radius: 6px;
+        }
+
+        .btn-delete:hover {
+            background-color: #fecaca;
+        }
+
+        #statusBanner {
+            margin-top: 14px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: none;
+        }
+
+        #statusBanner.success {
+            display: block;
+            background-color: var(--success-bg);
+            color: var(--success-text);
+            border: 1px solid #86efac;
+        }
+
+        #statusBanner.warn {
+            display: block;
+            background-color: var(--warn-bg);
+            color: var(--warn-text);
+            border: 1px solid #fde047;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.93rem;
+        }
+
+        th, td {
+            padding: 12px 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        thead th {
+            background-color: var(--primary);
+            color: #ffffff;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--row-alt);
+        }
+
+        tbody tr:hover {
+            background-color: #eff6ff;
+        }
+
+        .badge-grade {
+            display: inline-block;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+
+        footer {
+            max-width: 1120px;
+            margin: 12px auto 32px;
+            padding: 0 24px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        @media (max-width: 720px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <h1>Student Registration &amp; Records Portal</h1>
+            <p>Python Full Stack Development Internship • Semantic HTML5 Form &amp; Data Table</p>
+        </div>
+    </header>
+
+    <main>
+        <section id="registration-form-section" class="panel" aria-labelledby="form-heading">
+            <div class="panel-header">
+                <div>
+                    <h2 id="form-heading">Student Registration Form</h2>
+                    <p>Fill out the details below—submitting adds the student directly to the Student Records table.</p>
+                </div>
+            </div>
+
+            <form id="studentForm" action="#" method="post">
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="rollNo" class="field-title">Roll Number</label>
+                        <input type="number" id="rollNo" name="roll_no" min="1" placeholder="e.g., 105" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="fullName" class="field-title">Full Name</label>
+                        <input type="text" id="fullName" name="full_name" placeholder="Enter student full name" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="email" class="field-title">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="name@example.com" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="dob" class="field-title">Date of Birth</label>
+                        <input type="date" id="dob" name="dob" required>
+                    </div>
+
+                    <div class="field">
+                        <span class="field-title">Gender</span>
+                        <div class="option-group">
+                            <label><input type="radio" name="gender" value="Male" checked> Male</label>
+                            <label><input type="radio" name="gender" value="Female"> Female</label>
+                            <label><input type="radio" name="gender" value="Other"> Other</label>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="course" class="field-title">Course / Track</label>
+                        <select id="course" name="course">
+                            <option value="Python Full Stack Development">Python Full Stack Development</option>
+                            <option value="B.Sc. Computer Science">B.Sc. Computer Science</option>
+                            <option value="Data Science &amp; Analytics">Data Science &amp; Analytics</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="marks" class="field-title">Marks (%) (Optional)</label>
+                        <input type="number" id="marks" name="marks" min="0" max="100" step="0.01" placeholder="e.g., 88.00">
+                    </div>
+
+                    <div class="field">
+                        <span class="field-title">Technical Skills</span>
+                        <div class="option-group">
+                            <label><input type="checkbox" name="skills" value="Python" checked> Python</label>
+                            <label><input type="checkbox" name="skills" value="HTML &amp; CSS" checked> HTML &amp; CSS</label>
+                            <label><input type="checkbox" name="skills" value="JavaScript"> JavaScript</label>
+                            <label><input type="checkbox" name="skills" value="SQL"> SQL</label>
+                            <label><input type="checkbox" name="skills" value="Git"> Git</label>
+                        </div>
+                    </div>
+
+                    <div class="field field-full">
+                        <label for="address" class="field-title">Residential Address</label>
+                        <textarea id="address" name="address" rows="3" placeholder="Enter street, city, and pin code"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">Submit Registration</button>
+                    <button type="reset" class="btn-reset">Clear Fields</button>
+                </div>
+
+                <div id="statusBanner" role="status" aria-live="polite"></div>
+            </form>
+        </section>
+
+        <section id="student-records-section" class="panel" aria-labelledby="records-heading">
+            <div class="panel-header">
+                <div>
+                    <h2 id="records-heading">Student Records</h2>
+                    <p>Summary table of enrolled students, course filter, search, CSV export, and row actions.</p>
+                </div>
+                <div class="toolbar-right">
+                    <select id="courseFilter" class="filter-select" aria-label="Filter by course">
+                        <option value="ALL">All Courses</option>
+                        <option value="Python Full Stack Development">Python Full Stack Development</option>
+                        <option value="B.Sc. Computer Science">B.Sc. Computer Science</option>
+                        <option value="Data Science &amp; Analytics">Data Science &amp; Analytics</option>
+                    </select>
+                    <input type="search" id="searchInput" class="search-box" placeholder="Search name, roll no, email...">
+                    <button type="button" id="exportCsvBtn" class="btn-export">Export CSV</button>
+                </div>
+            </div>
+
+            <div class="stats-bar">
+                <div class="stats-pill">Total Students: <strong id="totalCount">4</strong></div>
+                <div class="stats-pill">Visible Rows: <strong id="visibleCount">4</strong></div>
+            </div>
+
+            <div class="table-wrap">
+                <table id="recordsTable">
+                    <thead>
+                        <tr>
+                            <th>Roll No</th>
+                            <th>Student Name</th>
+                            <th>Email</th>
+                            <th>Course</th>
+                            <th>Marks (%)</th>
+                            <th>Grade</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recordsBody">
+                        <tr>
+                            <td>101</td>
+                            <td>Onkar Sachin Langale</td>
+                            <td>onkar.langale@example.com</td>
+                            <td>Python Full Stack Development</td>
+                            <td>89.50</td>
+                            <td><span class="badge-grade">A+</span></td>
+                            <td><button type="button" class="btn-delete" onclick="removeRow(this)">Remove</button></td>
+                        </tr>
+                        <tr>
+                            <td>102</td>
+                            <td>Rohan Deshmukh</td>
+                            <td>rohan.deshmukh@example.com</td>
+                            <td>B.Sc. Computer Science</td>
+                            <td>84.00</td>
+                            <td><span class="badge-grade">A</span></td>
+                            <td><button type="button" class="btn-delete" onclick="removeRow(this)">Remove</button></td>
+                        </tr>
+                        <tr>
+                            <td>103</td>
+                            <td>Omkar Joshi</td>
+                            <td>omkar.joshi@example.com</td>
+                            <td>Python Full Stack Development</td>
+                            <td>92.25</td>
+                            <td><span class="badge-grade">A+</span></td>
+                            <td><button type="button" class="btn-delete" onclick="removeRow(this)">Remove</button></td>
+                        </tr>
+                        <tr>
+                            <td>104</td>
+                            <td>Aditya Patil</td>
+                            <td>aditya.patil@example.com</td>
+                            <td>Data Science &amp; Analytics</td>
+                            <td>78.75</td>
+                            <td><span class="badge-grade">A</span></td>
+                            <td><button type="button" class="btn-delete" onclick="removeRow(this)">Remove</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Onkar Sachin Langale • Python Full Stack Development Internship (Day 6)</p>
+    </footer>
+
+    <script>
+        function computeGrade(marksVal) {
+            if (marksVal === "" || isNaN(marksVal)) return "New";
+            const m = parseFloat(marksVal);
+            if (m >= 85) return "A+";
+            if (m >= 75) return "A";
+            if (m >= 60) return "B";
+            if (m >= 40) return "C";
+            return "Fail";
+        }
+
+        function updateCounts() {
+            const tbody = document.getElementById("recordsBody");
+            const rows = Array.from(tbody.querySelectorAll("tr"));
+            const visible = rows.filter(r => r.style.display !== "none").length;
+            document.getElementById("totalCount").textContent = String(rows.length);
+            document.getElementById("visibleCount").textContent = String(visible);
+        }
+
+        function removeRow(btn) {
+            const tr = btn.closest("tr");
+            if (tr) {
+                tr.remove();
+                updateCounts();
+            }
+        }
+
+        (function () {
+            const form = document.getElementById("studentForm");
+            const tbody = document.getElementById("recordsBody");
+            const banner = document.getElementById("statusBanner");
+            const searchInput = document.getElementById("searchInput");
+            const courseFilter = document.getElementById("courseFilter");
+            const exportCsvBtn = document.getElementById("exportCsvBtn");
+
+            function applyFilters() {
+                const q = searchInput.value.trim().toLowerCase();
+                const selectedCourse = courseFilter.value;
+                const rows = tbody.querySelectorAll("tr");
+
+                rows.forEach(function (tr) {
+                    const text = tr.textContent.toLowerCase();
+                    const rowCourse = tr.children[3] ? tr.children[3].textContent.trim() : "";
+                    const matchesSearch = text.includes(q);
+                    const matchesCourse = (selectedCourse === "ALL") || (rowCourse === selectedCourse);
+                    tr.style.display = (matchesSearch && matchesCourse) ? "" : "none";
+                });
+                updateCounts();
+            }
+
+            form.addEventListener("submit", function (event) {
+                event.preventDefault();
+
+                const roll = document.getElementById("rollNo").value.trim();
+                const name = document.getElementById("fullName").value.trim();
+                const email = document.getElementById("email").value.trim();
+                const course = document.getElementById("course").value;
+                const rawMarks = document.getElementById("marks").value.trim();
+
+                if (!roll || !name || !email) return;
+
+                const existingRolls = Array.from(tbody.querySelectorAll("tr")).map(r => r.children[0].textContent.trim());
+                if (existingRolls.includes(roll)) {
+                    banner.textContent = `Roll No ${roll} already exists in Student Records.`;
+                    banner.className = "warn";
+                    return;
+                }
+
+                const marksDisplay = rawMarks !== "" ? parseFloat(rawMarks).toFixed(2) : "Pending";
+                const gradeLabel = computeGrade(rawMarks);
+
+                const row = document.createElement("tr");
+
+                const tdRoll = document.createElement("td");
+                tdRoll.textContent = roll;
+
+                const tdName = document.createElement("td");
+                tdName.textContent = name;
+
+                const tdEmail = document.createElement("td");
+                tdEmail.textContent = email;
+
+                const tdCourse = document.createElement("td");
+                tdCourse.textContent = course;
+
+                const tdMarks = document.createElement("td");
+                tdMarks.textContent = marksDisplay;
+
+                const tdGrade = document.createElement("td");
+                const badge = document.createElement("span");
+                badge.className = "badge-grade";
+                badge.textContent = gradeLabel;
+                tdGrade.appendChild(badge);
+
+                const tdAction = document.createElement("td");
+                const delBtn = document.createElement("button");
+                delBtn.type = "button";
+                delBtn.className = "btn-delete";
+                delBtn.textContent = "Remove";
+                delBtn.addEventListener("click", function () {
+                    row.remove();
+                    updateCounts();
+                });
+                tdAction.appendChild(delBtn);
+
+                row.append(tdRoll, tdName, tdEmail, tdCourse, tdMarks, tdGrade, tdAction);
+                tbody.appendChild(row);
+
+                banner.textContent = `Registered "${name}" (Roll No: ${roll}) and added to Student Records.`;
+                banner.className = "success";
+
+                form.reset();
+                applyFilters();
+            });
+
+            form.addEventListener("reset", function () {
+                banner.textContent = "";
+                banner.className = "";
+            });
+
+            searchInput.addEventListener("input", applyFilters);
+            courseFilter.addEventListener("change", applyFilters);
+
+            exportCsvBtn.addEventListener("click", function () {
+                const rows = Array.from(tbody.querySelectorAll("tr")).filter(r => r.style.display !== "none");
+                const csvLines = ["Roll No,Student Name,Email,Course,Marks (%),Grade"];
+                rows.forEach(function (tr) {
+                    const cells = Array.from(tr.children).slice(0, 6).map(td => `"${td.textContent.trim().replace(/"/g, '""')}"`);
+                    csvLines.push(cells.join(","));
+                });
+                const blob = new Blob([csvLines.join("
+")], { type: "text/csv;charset=utf-8;" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "student_records.csv";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            });
+
+            updateCounts();
+        })();
+    </script>
+</body>
+</html>
